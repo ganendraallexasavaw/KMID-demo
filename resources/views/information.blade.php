@@ -179,20 +179,14 @@
         {{-- SECTION 3: INFO KOMPETISI NASIONAL GRID --}}
         {{-- ============================================= --}}
         <section id="prestasi" class="py-20 lg:py-28 relative overflow-hidden bg-white">
-            <!-- Background Contour Waves -->
-            <div class="absolute inset-0 z-0 pointer-events-none opacity-30">
-                <img src="{{ asset('images/desainKMID/Hi-fi-design/Vector (2).svg') }}" alt=""
-                    class="w-full h-full object-cover">
-            </div>
-
-            <!-- Golden Starburst Decorative Flares on Sides -->
-            <div class="absolute top-1/3 -left-24 sm:-left-32 w-[300px] sm:w-[420px] h-auto pointer-events-none z-0">
+            <!-- Golden Starburst Decorative Flares -->
+            <div class="absolute -bottom-8 left-0 aspect-[215/504] w-[150px] sm:w-[215px] pointer-events-none z-0" aria-hidden="true">
                 <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2.svg') }}" alt=""
-                    class="w-full h-full opacity-75 filter blur-[10px]">
+                    class="w-full h-full opacity-90">
             </div>
-            <div class="absolute top-1/4 -right-20 sm:-right-28 w-[280px] sm:w-[380px] h-auto pointer-events-none z-0">
-                <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2.svg') }}" alt=""
-                    class="w-full h-full opacity-70 rotate-45 filter blur-[12px]">
+            <div class="absolute -top-10 right-0 aspect-[150/227] w-[110px] sm:w-[155px] pointer-events-none z-0" aria-hidden="true">
+                <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 3 (1).svg') }}" alt=""
+                    class="w-full h-full opacity-85">
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
