@@ -124,19 +124,6 @@ class GoogleAuthController extends Controller
                 'role' => 'pendaftar',
                 'is_active' => true,
             ]);
-
-            // Buat entri pendaftar awal jika belum ada
-            $pendaftar = Pendaftar::where('email', $email)->first();
-            if (!$pendaftar) {
-                Pendaftar::create([
-                    'name' => $user->name,
-                    'email' => $user->email,
-                    'nim' => 'M-' . strtoupper(Str::random(6)),
-                    'major' => 'Universitas Gadjah Mada',
-                    'division' => 'Media Creative',
-                    'status' => 'Mendaftar',
-                ]);
-            }
         }
 
         // Login pengguna ke dalam session Laravel
