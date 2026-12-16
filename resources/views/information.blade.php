@@ -24,36 +24,37 @@
         {{-- ============================================= --}}
         {{-- SECTION 1: HERO SECTION --}}
         {{-- ============================================= --}}
-        <section id="home" class="relative pt-36 pb-24 sm:pt-44 sm:pb-32 overflow-hidden hero-bg-pattern">
-            <img src="{{ asset('images/desainKMID/Hi-fi-design/Rectangle 2762.svg') }}" alt="" aria-hidden="true"
-                class="home-rectangle-ornament">
-            <img src="{{ asset('images/desainKMID/Hi-fi-design/Rectangle 2762.svg') }}" alt="" aria-hidden="true"
-                class="home-rectangle-ornament home-rectangle-ornament-right">
-            <!-- Decorative Starburst Glows -->
-            <div
-                class="absolute -top-10 -left-10 w-80 sm:w-96 h-80 sm:h-96 bg-[#FEA515]/25 rounded-full blur-3xl pointer-events-none">
-            </div>
-            <div
-                class="absolute top-1/2 -right-16 w-80 sm:w-96 h-80 sm:h-96 bg-[#FEA515]/20 rounded-full blur-3xl pointer-events-none">
-            </div>
+        <section id="home" class="relative isolate z-[1] flex items-center min-h-[50.3vw] pt-36 pb-24 sm:pt-44 sm:pb-32 overflow-x-clip">
 
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal-on-scroll">
-                <!-- Main Headline -->
-                <h1
-                    class="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#1F1F1F] tracking-tight leading-[1.14]">
+            <!-- Layer pola organik: kuat di kiri, memudar ke kanan & bawah -->
+            <div aria-hidden="true"
+                 class="absolute inset-0 -z-20 bg-[url('/images/desainKMID/Hi-fi-design/ornamentBackground.png')] bg-cover bg-top-left bg-no-repeat
+                        [-webkit-mask-image:radial-gradient(ellipse_58%_95%_at_0%_42%,#000_15%,transparent_100%)]
+                        [mask-image:radial-gradient(ellipse_58%_95%_at_0%_42%,#000_15%,transparent_100%)]"></div>
+
+            <!-- Layer glow biru tepat di bawah navbar -->
+            <div aria-hidden="true"
+                 class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_31vw_10.5vw_at_48%_6.4vw,rgba(0,74,218,0.42)_0%,rgba(0,74,218,0.2)_45%,rgba(0,74,218,0)_100%)]"></div>
+
+            <!-- Ornamen: asterisk (kiri) & bintang empat sudut (tengah-kanan) -->
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Rectangle 2762.svg') }}" alt="" aria-hidden="true"
+                 class="absolute z-[1] h-auto max-w-none pointer-events-none select-none left-[9.7vw] top-[13.3vw] w-[32vw] md:w-[21.2vw]">
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 3.svg') }}" alt="" aria-hidden="true"
+                 class="absolute z-[1] h-auto max-w-none pointer-events-none select-none left-[63.3vw] top-[24.3vw] w-[22vw] md:w-[14vw]">
+
+            <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal-on-scroll">
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#1F1F1F] leading-[1.12]">
                     Pusat
-                    <span class="text-[#004ADA]">Informasi inovasi<br></span>
-                    digital
-                    <span class="text-[#004ADA]">KMID</span>
-                    <span class="text-[#FEA515]">UGM</span>
+                    <span class="text-[#004ADA]">Informasi inovasi <br> </span> digital <span class="text-[#004ADA]">KMID</span> <span class="text-[#FEA515]">UGM</span>
                 </h1>
 
                 <!-- Subtitle -->
-                <p
-                    class="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-[#474747] max-w-2xl mx-auto leading-relaxed font-normal">
-                    Menghadirkan solusi teknologi berdampak dan memborong prestasi nasional untuk almamater dan
-                    Indonesia.
+                <p class="mt-6 text-base sm:text-lg md:text-xl text-[#474747] max-w-3xl mx-auto leading-relaxed font-normal">
+                    Wadah kolaborasi mahasiswa UGM untuk belajar, berinovasi, dan mengembangkan ide inovasi digital yang aplikatif.
                 </p>
+
+
             </div>
         </section>
 
@@ -138,36 +139,42 @@
                             tugas delegasi kampus dikomunikasikan secara terpadu di sini.
                         </p>
 
-                        <!-- 5 Division Pill Tags -->
-                        <div class="flex flex-wrap gap-3 mt-7">
-                            <div
-                                class="bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 hover:bg-white/25 transition-all shadow-sm">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                                <span>Inovasi Teknologi Pendidikan</span>
+                        <!-- Three announcement benefits -->
+                        <div class="mt-7 grid grid-cols-1 gap-5 border-t border-white/20 pt-6 sm:grid-cols-3">
+                            <div class="flex items-start gap-3">
+                                <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </span>
+                                <span class="text-base font-semibold leading-snug text-white">
+                                    Transparansi Seleksi Kontingen
+                                </span>
                             </div>
 
-                            <div
-                                class="bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 hover:bg-white/25 transition-all shadow-sm">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                                <span>Media Pembelajaran Digital</span>
+                            <div class="flex items-start gap-3">
+                                <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </span>
+                                <span class="text-base font-semibold leading-snug text-white">
+                                    Bimbingan Mentor Eksklusif
+                                </span>
                             </div>
 
-                            <div
-                                class="bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 hover:bg-white/25 transition-all shadow-sm">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                                <span>Desain Pengalaman Pengguna (UI/UX)</span>
-                            </div>
-
-                            <div
-                                class="bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 hover:bg-white/25 transition-all shadow-sm">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                                <span>Video Edukasi Kreatif</span>
-                            </div>
-
-                            <div
-                                class="bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 hover:bg-white/25 transition-all shadow-sm">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
-                                <span>Digital Microteaching</span>
+                            <div class="flex items-start gap-3">
+                                <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </span>
+                                <span class="text-base font-semibold leading-snug text-white">
+                                    Akses Fasilitas Lab &amp; Cloud
+                                </span>
                             </div>
                         </div>
                     </div>

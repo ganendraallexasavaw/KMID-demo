@@ -144,11 +144,11 @@
                             </p>
 
                             <!-- Stats Row -->
-                            <div class="flex flex-wrap gap-4 sm:gap-6">
+                            <div class="flex flex-row gap-4 sm:gap-6">
                                 <div
                                     class="bg-white rounded-xl px-5 py-4 text-center min-w-[90px] border border-slate-100 shadow-sm">
                                     <div class="text-3xl sm:text-4xl font-bold text-[#004ADA]">120<span
-                                            class="text-[#FEA515]">+</span></div>
+                                            class="text-[#004ADA]">+</span></div>
                                     <div class="text-xs text-[#707070] mt-1">Anggota Aktif</div>
                                 </div>
                                 <div
@@ -327,12 +327,29 @@
                     <!-- Photo Grid -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal-on-scroll">
                         @php
-                            $historyGallery = ['Gelar Juara Divisi LIDM', 'Riset Kurikulum & User Research Sprint', 'Grand Launching & Onboarding Kepengurusan'];
+                            $historyGallery = [
+                                [
+                                    'title' => 'Gelar Juara Divisi LIDM',
+                                    'image' => 'images/desainKMID/Hi-fi-design/JuaraKMID.png',
+                                ],
+                                [
+                                    'title' => 'Riset Kurikulum & User Research Sprint',
+                                    'image' => 'images/desainKMID/Hi-fi-design/JuaraKMID.png',
+                                ],
+                                [
+                                    'title' => 'Grand Launching & Onboarding Kepengurusan',
+                                    'image' => 'images/desainKMID/Hi-fi-design/JuaraKMID.png',
+                                ],
+                            ];
                         @endphp
-                        @foreach ($historyGallery as $photoTitle)
-                            <figure>
-                                <div class="aspect-[1.7/1] bg-[#C9C9C9] rounded-xl overflow-hidden"></div>
-                                <figcaption class="mt-2 text-center text-[10px] text-[#474747]">{{ $photoTitle }}
+                        @foreach ($historyGallery as $photo)
+                            <figure class="group">
+                                <div class="aspect-[1.7/1] bg-[#C9C9C9] rounded-xl overflow-hidden">
+                                    <img src="{{ asset($photo['image']) }}" alt="{{ $photo['title'] }}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        loading="lazy">
+                                </div>
+                                <figcaption class="mt-2 text-center text-[10px] text-[#474747]">{{ $photo['title'] }}
                                 </figcaption>
                             </figure>
                         @endforeach
@@ -342,94 +359,118 @@
         </div>
 
         {{-- ============================================= --}}
-        {{-- SECTION 5: VISI & MISI --}}
+        {{-- SECTION 5: VISI & MISI                        --}}
+        {{-- Desain: frame 1920 x 745, bg #0C5EFF          --}}
         {{-- ============================================= --}}
-        <section class="relative isolate bg-[#004ADA] py-16 lg:py-24 overflow-hidden">
-            <!-- Starburst decoration left -->
-            <div class="absolute -top-36 -left-28 z-0 aspect-[215/504] w-[clamp(240px,31vw,600px)] pointer-events-none">
-                <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2.svg') }}" alt=""
-                    class="h-full w-full opacity-90 drop-shadow-[0_0_30px_rgba(254,165,21,0.4)]">
-            </div>
-            <!-- Starburst decoration right bottom -->
-            <div
-                class="absolute -bottom-12 -right-8 z-0 aspect-[150/227] w-[clamp(220px,28vw,520px)] pointer-events-none">
-                <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 3 (1).svg') }}" alt=""
-                    class="h-full w-full opacity-90 drop-shadow-[0_0_20px_rgba(254,165,21,0.35)]">
-            </div>
+        <section class="relative isolate overflow-hidden bg-[#0C5EFF] py-16 lg:py-24">
 
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            {{-- Bintang KIRI ATAS: besar, terpotong di tepi kiri, diputar 15deg, tepi agak blur --}}
+            <svg viewBox="0 0 100 100" aria-hidden="true"
+                class="pointer-events-none absolute left-[-14.5vw] top-[-0.5vw] z-0 aspect-square w-[26vw] rotate-[15deg] overflow-visible blur-[3px]">
+                <defs>
+                    <linearGradient id="kmidStarLeft" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="100"
+                        y2="50">
+                        <stop offset="0" stop-color="#FFC56B" />
+                        <stop offset="1" stop-color="#FEA515" />
+                    </linearGradient>
+                </defs>
+                <g fill="url(#kmidStarLeft)">
+                    <circle cx="50" cy="50" r="37" />
+                    @for ($i = 0; $i < 12; $i++)
+                        <circle cx="50" cy="12" r="10" transform="rotate({{ $i * 30 }} 50 50)" />
+                    @endfor
+                </g>
+            </svg>
+
+            {{-- Bintang KANAN BAWAH: lebih kecil, terpotong di tepi kanan, tepi agak blur --}}
+            <svg viewBox="0 0 100 100" aria-hidden="true"
+                class="pointer-events-none absolute bottom-[1vw] right-[-6vw] z-0 aspect-square w-[14.6vw] overflow-visible blur-[3px]">
+                <defs>
+                    <linearGradient id="kmidStarRight" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="100"
+                        y2="50">
+                        <stop offset="0" stop-color="#FFC56B" />
+                        <stop offset="1" stop-color="#FEA515" />
+                    </linearGradient>
+                </defs>
+                <g fill="url(#kmidStarRight)">
+                    <circle cx="50" cy="50" r="37" />
+                    @for ($i = 0; $i < 12; $i++)
+                        <circle cx="50" cy="12" r="10" transform="rotate({{ $i * 30 }} 50 50)" />
+                    @endfor
+                </g>
+            </svg>
+
+            <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <!-- Section Title -->
-                <div class="text-center mb-12 reveal-on-scroll">
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white italic"
-                        style="font-family: 'Plus Jakarta Sans', sans-serif;">Visi & Misi</h2>
+                <div class="reveal-on-scroll mb-12 text-center">
+                    <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold italic text-white sm:text-4xl lg:text-5xl">
+                        Visi & Misi</h2>
                 </div>
 
                 <!-- Visi Misi Cards - 2x2 grid -->
-                <div class="relative z-20 grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <!-- Visi -->
+                <div class="relative z-20 grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <!-- 01 -->
                     <div
-                        class="bg-white rounded-xl p-6 border border-white/20 hover:-translate-y-1 transition-all duration-300 reveal-on-scroll">
+                        class="reveal-on-scroll rounded-xl border border-white/20 bg-white p-6 transition-all duration-300 hover:-translate-y-1">
                         <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50">
                                 <span class="text-sm font-bold text-[#004ADA]">01</span>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-[#1F1F1F] mb-2">Membina Kompetensi Teknis & Design
+                                <h3 class="mb-2 text-lg font-bold text-[#1F1F1F]">Membina Kompetensi Teknis & Design
                                     Thinking</h3>
-                                <p class="text-sm text-[#707070] leading-relaxed">Menyelenggarakan kurikulum workshop,
+                                <p class="text-sm leading-relaxed text-[#707070]">Menyelenggarakan kurikulum workshop,
                                     peer-learning, dan review portofolio secara intensif agar anggota menguasai standar
                                     teknologi industri terkini.</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Misi 1 -->
+                    <!-- 02 -->
                     <div
-                        class="bg-white rounded-xl p-6 border border-white/20 hover:-translate-y-1 transition-all duration-300 reveal-on-scroll">
+                        class="reveal-on-scroll rounded-xl border border-white/20 bg-white p-6 transition-all duration-300 hover:-translate-y-1">
                         <div class="flex items-start gap-4">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-orange-100">
                                 <span class="text-sm font-bold text-[#FEA515]">02</span>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-[#1F1F1F] mb-2">Mengakselerasi Delegasi Kompetisi
+                                <h3 class="mb-2 text-lg font-bold text-[#1F1F1F]">Mengakselerasi Delegasi Kompetisi
                                     Nasional</h3>
-                                <p class="text-sm text-[#707070] leading-relaxed">Menyiapkan tim kontingen unggulan UGM
+                                <p class="text-sm leading-relaxed text-[#707070]">Menyiapkan tim kontingen unggulan UGM
                                     melalui simulasi berkala, bimbingan dosen pakar, dan bedah submisi rujukan resmi
                                     Puspresnas Kemendikbudristek.</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Misi 2 -->
+                    <!-- 03 -->
                     <div
-                        class="bg-white rounded-xl p-6 border border-white/20 hover:-translate-y-1 transition-all duration-300 reveal-on-scroll">
+                        class="reveal-on-scroll rounded-xl border border-white/20 bg-white p-6 transition-all duration-300 hover:-translate-y-1">
                         <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50">
                                 <span class="text-sm font-bold text-[#004ADA]">03</span>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-[#1F1F1F] mb-2">Membangun Kolaborasi Multidisipliner
+                                <h3 class="mb-2 text-lg font-bold text-[#1F1F1F]">Membangun Kolaborasi Multidisipliner
                                     Nyata</h3>
-                                <p class="text-sm text-[#707070] leading-relaxed">Merangkai gelar pakar dan merangkul
+                                <p class="text-sm leading-relaxed text-[#707070]">Merangkai gelar pakar dan merangkul
                                     pengetahuan mahasiswa informatika, desain, ilmu pendidikan, hingga humaniora dalam
                                     satu kesatuan produk sinergis.</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Misi 3 -->
+                    <!-- 04 -->
                     <div
-                        class="bg-white rounded-xl p-6 border border-white/20 hover:-translate-y-1 transition-all duration-300 reveal-on-scroll">
+                        class="reveal-on-scroll rounded-xl border border-white/20 bg-white p-6 transition-all duration-300 hover:-translate-y-1">
                         <div class="flex items-start gap-4">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-orange-100">
                                 <span class="text-sm font-bold text-[#FEA515]">04</span>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-[#1F1F1F] mb-2">Mendorong Hilirisasi Solusi Digital
+                                <h3 class="mb-2 text-lg font-bold text-[#1F1F1F]">Mendorong Hilirisasi Solusi Digital
                                     Berdampak</h3>
-                                <p class="text-sm text-[#707070] leading-relaxed">Menyalurkan produk purwarupa riset
+                                <p class="text-sm leading-relaxed text-[#707070]">Menyalurkan produk purwarupa riset
                                     menjadi ekosistem komersil, mandiri diuji coba dan didistribusikan kepada sekolah,
                                     UMKM, dan masyarakat mitra.</p>
                             </div>

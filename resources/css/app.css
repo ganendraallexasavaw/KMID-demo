@@ -45,7 +45,9 @@ body {
   display: flex;
   min-height: 100svh;
   align-items: center;
-  background-image: url('/images/desainKMID/Hi-fi-design/Vector%20(2).svg');
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(91, 146, 255, .18), transparent 52%),
+    url('/images/desainKMID/Hi-fi-design/Vector%20(2).svg');
   background-size: cover;
   background-position: center;
 }
@@ -83,7 +85,7 @@ body {
   pointer-events: none;
 }
 
-.hero-bg-pattern::before { top: 8rem; left: 4%; }
+.hero-bg-pattern::before { display: none; }
 .pattern-bg::before { top: 18%; right: 8%; background: #5B92FF; opacity: .16; }
 
 #program::after,
@@ -141,19 +143,39 @@ body {
 
 .home-rectangle-ornament {
   top: 7rem;
-  left: -3rem;
-  width: clamp(15rem, 32vw, 26rem);
+  left: 10%;
+  width: clamp(5rem, 20vw, 15rem);
   opacity: .72;
   filter: drop-shadow(0 0 20px rgba(254, 165, 21, .35));
 }
 
 .home-rectangle-ornament-right {
-  top: 22rem;
-  right: 15%;
+  top: 12rem;
+  right: 25%;
   left: auto;
-  width: clamp(10rem, 19vw, 16rem);
+  width: clamp(2.5rem, 9vw, 7rem);
   opacity: .64;
   transform: rotate(12deg);
+}
+
+.about-bg-ornament {
+  position: absolute;
+  z-index: 0;
+  width: clamp(5rem, 9vw, 7rem);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 18px rgba(254, 165, 21, .5));
+}
+
+.about-bg-ornament-right {
+  top: -2rem;
+  right: -2rem;
+}
+
+.about-bg-ornament-left {
+  top: 62%;
+  left: -2rem;
+  width: clamp(6rem, 11vw, 9rem);
 }
 
 .achievements-rectangle-ornament {
@@ -207,9 +229,11 @@ body {
 @media (max-width: 700px) {
   .about-program-ornament img { right: -1.5rem; bottom: -4rem; width: 6rem; }
   .achievements-faq-ornament img { right: 1rem; bottom: -5rem; width: 8rem; }
-  .home-rectangle-ornament { top: 8rem; left: -5rem; width: 16rem; }
-  .home-rectangle-ornament-right { top: 24rem; right: -3rem; left: auto; width: 10rem; }
+  .home-rectangle-ornament { top: 8rem; left: 10%; width: clamp(5rem, 20vw, 9rem); }
+  .home-rectangle-ornament-right { top: 12rem; right: 25%; left: auto; width: clamp(2.5rem, 9vw, 4rem); }
   .achievements-rectangle-ornament { left: -6rem; width: 18rem; }
+  .about-bg-ornament-right { right: -2rem; }
+  .about-bg-ornament-left { left: -2rem; }
 }
 
 /* Accordion Smooth Height Transition */

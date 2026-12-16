@@ -21,23 +21,33 @@
         {{-- ============================================= --}}
         {{-- SECTION 1: HERO SECTION                       --}}
         {{-- ============================================= --}}
-        <section id="home" class="relative pt-36 pb-24 sm:pt-44 sm:pb-32 overflow-hidden hero-bg-pattern">
-            <img src="{{ asset('images/desainKMID/Hi-fi-design/Rectangle 2762.svg') }}" alt="" aria-hidden="true" class="home-rectangle-ornament">
-            <img src="{{ asset('images/desainKMID/Hi-fi-design/Rectangle 2762.svg') }}" alt="" aria-hidden="true" class="home-rectangle-ornament home-rectangle-ornament-right">
-            <!-- Decorative Starburst Glows -->
-            <div class="absolute -top-10 -left-10 w-80 sm:w-96 h-80 sm:h-96 bg-[#FEA515]/25 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute top-1/2 -right-16 w-80 sm:w-96 h-80 sm:h-96 bg-[#FEA515]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <section id="home" class="relative isolate z-[1] flex items-center min-h-[50.3vw] pt-36 pb-24 sm:pt-44 sm:pb-32 overflow-x-clip">
 
-             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal-on-scroll">
-                <!-- Main Headline -->
-                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#1F1F1F] tracking-tight leading-[1.14]">
+            <!-- Layer pola organik: kuat di kiri, memudar ke kanan & bawah -->
+            <div aria-hidden="true"
+                 class="absolute inset-0 -z-20 bg-[url('/images/desainKMID/Hi-fi-design/ornamentBackground.png')] bg-cover bg-top-left bg-no-repeat
+                        [-webkit-mask-image:radial-gradient(ellipse_58%_95%_at_0%_42%,#000_15%,transparent_100%)]
+                        [mask-image:radial-gradient(ellipse_58%_95%_at_0%_42%,#000_15%,transparent_100%)]"></div>
+
+            <!-- Layer glow biru tepat di bawah navbar -->
+            <div aria-hidden="true"
+                 class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_31vw_10.5vw_at_48%_6.4vw,rgba(0,74,218,0.42)_0%,rgba(0,74,218,0.2)_45%,rgba(0,74,218,0)_100%)]"></div>
+
+            <!-- Ornamen: asterisk (kiri) & bintang empat sudut (tengah-kanan) -->
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Rectangle 2762.svg') }}" alt="" aria-hidden="true"
+                 class="absolute z-[1] h-auto max-w-none pointer-events-none select-none left-[9.7vw] top-[13.3vw] w-[32vw] md:w-[21.2vw]">
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 3.svg') }}" alt="" aria-hidden="true"
+                 class="absolute z-[1] h-auto max-w-none pointer-events-none select-none left-[63.3vw] top-[24.3vw] w-[22vw] md:w-[14vw]">
+
+            <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal-on-scroll">
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#1F1F1F] leading-[1.12]">
                     Bangun Masa Depan<br>
-                    <span class="text-[#004ADA]">Ekosistem Digital</span> Bersama<br>
-                    <span class="text-[#004ADA]">KMID</span>
+                    <span class="text-[#004ADA]">Ekosistem Digital</span> Bersama <br> <span class="text-[#004ADA]">KMID</span>
                 </h1>
 
                 <!-- Subtitle -->
-                <p class="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-[#474747] max-w-2xl mx-auto leading-relaxed font-normal">
+                <p class="mt-6 text-base sm:text-lg md:text-xl text-[#474747] max-w-3xl mx-auto leading-relaxed font-normal">
                     Menghadirkan solusi teknologi berdampak dan memborong prestasi nasional untuk almamater dan Indonesia.
                 </p>
             </div>
@@ -157,12 +167,10 @@
             </div>
 
             <!-- Golden Starburst Decorative Flares on Sides -->
-            <div class="absolute top-1/3 -left-24 sm:-left-32 w-[300px] sm:w-[420px] h-auto pointer-events-none z-0">
-                <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2.svg') }}" alt="" class="w-full h-full opacity-75 filter blur-[10px]">
-            </div>
-            <div class="absolute top-1/4 -right-20 sm:-right-28 w-[280px] sm:w-[380px] h-auto pointer-events-none z-0">
-                <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2.svg') }}" alt="" class="w-full h-full opacity-70 rotate-45 filter blur-[12px]">
-            </div>
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2 (1).png') }}" alt="" aria-hidden="true"
+                class="pointer-events-none absolute right-[-8vw] top-[29%] z-0 w-[clamp(120px,14vw,280px)] opacity-60 blur-[5px]">
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Star 2 (1).png') }}" alt="" aria-hidden="true"
+                class="pointer-events-none absolute bottom-[5%] left-[-8vw] z-0 w-[clamp(200px,67vw,350px)] opacity-60 blur-[5px]">
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <!-- Section Heading -->
