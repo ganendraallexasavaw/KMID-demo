@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Mail\OtpCodeMail;
 use App\Models\EmailOtp;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 
 class OtpService
 {
@@ -26,7 +28,11 @@ class OtpService
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
         // Kirim dulu. Kalau email gagal terkirim, data lama tidak ikut berubah.
-        Mail::to($email)->send(new OtpCodeMail($code, $purpose, self::TTL_MINUTES));
+        if (config('mail.default') === 'brevo') {
+            $this->sendViaBrevo($email, $code, $purpose);
+        } else {
+            Mail::to($email)->send(new OtpCodeMail($code, $purpose, self::TTL_MINUTES));
+        }
 
         $otp = EmailOtp::updateOrCreate(
             ['email' => $email, 'purpose' => $purpose],
@@ -118,5 +124,47 @@ class OtpService
         [$local, $domain] = array_pad(explode('@', $email, 2), 2, '');
 
         return mb_substr($local, 0, 1).'***@'.$domain;
+    }
+
+    /**
+     * Kirim OTP melalui Brevo HTTPS API (port 443, tidak terblokir firewall SMTP).
+     */
+    private function sendViaBrevo(string $email, string $code, string $purpose): void
+    {
+        $apiKey = (string) config('services.brevo.key');
+        if ($apiKey === '') {
+            throw new RuntimeException('BREVO_API_KEY belum dikonfigurasi.');
+        }
+
+        $subject = $purpose === EmailOtp::PURPOSE_RESET
+            ? 'Kode OTP Reset Kata Sandi KMID'
+            : 'Kode OTP Pendaftaran Akun KMID';
+
+        $html = view('emails.otp', [
+            'code' => $code,
+            'purpose' => $purpose,
+            'minutes' => self::TTL_MINUTES,
+        ])->render();
+
+        $response = Http::timeout(15)
+            ->withHeaders([
+                'api-key' => $apiKey,
+                'accept' => 'application/json',
+            ])
+            ->post('https://api.brevo.com/v3/smtp/email', [
+                'sender' => [
+                    'name' => (string) config('mail.from.name', 'KMID UGM'),
+                    'email' => (string) config('mail.from.address', 'kmid@ugm.ac.id'),
+                ],
+                'to' => [
+                    ['email' => $email],
+                ],
+                'subject' => $subject,
+                'htmlContent' => $html,
+            ]);
+
+        if ($response->failed()) {
+            throw new RuntimeException('Brevo API error: '.$response->status().' '.$response->body());
+        }
     }
 }
