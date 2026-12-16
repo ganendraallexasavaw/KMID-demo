@@ -73,28 +73,66 @@
                 </div>
             </div>
 
-            <!-- Section 2: Periode Pendaftaran -->
-            <div class="space-y-2 pb-6 border-b border-gray-100">
-                <h3 class="text-xs sm:text-sm font-bold text-[#1F1F1F]">Periode pendaftaran</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-1">
-                    <div>
-                        <label for="tanggal_mulai" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal mulai</label>
-                        <input type="date" id="tanggal_mulai" name="tanggal_mulai" value="{{ old('tanggal_mulai', $pengaturan->tanggal_mulai?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+            <!-- Section 2: Timeline & Jadwal Seleksi -->
+            <div class="space-y-5 pb-6 border-b border-gray-100">
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-[#1F1F1F]">Timeline &amp; Jadwal Seleksi</h3>
+                    <p class="text-xs text-[#707070] mt-0.5">Atur jadwal open recruitment, sesi wawancara, dan pengumuman kelulusan yang ditampilkan di halaman Join KMID.</p>
+                </div>
+
+                <!-- 1. Jadwal Oprec -->
+                <div class="rounded-2xl border border-gray-100 bg-gray-50/60 p-4 space-y-2">
+                    <h4 class="text-xs font-bold text-[#1F1F1F]">1. Jadwal Oprec (Pendaftaran &amp; Berkas)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-1">
+                        <div>
+                            <label for="tanggal_mulai" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal mulai</label>
+                            <input type="date" id="tanggal_mulai" name="tanggal_mulai" value="{{ old('tanggal_mulai', $pengaturan->tanggal_mulai?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+                        </div>
+                        <div>
+                            <label for="tanggal_selesai" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal selesai</label>
+                            <input type="date" id="tanggal_selesai" name="tanggal_selesai" value="{{ old('tanggal_selesai', $pengaturan->tanggal_selesai?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+                        </div>
                     </div>
-                    <div>
-                        <label for="tanggal_selesai" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal selesai</label>
-                        <input type="date" id="tanggal_selesai" name="tanggal_selesai" value="{{ old('tanggal_selesai', $pengaturan->tanggal_selesai?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+                    <p class="text-[11px] text-[#8E8E93] pt-1">Tanggal selesai harus sama dengan atau setelah tanggal mulai. Selama periode ini pendaftar dapat mengisi, mengubah, atau membatalkan pendaftarannya.</p>
+                    <div class="pt-2">
+                        <label for="keterangan_oprec" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Keterangan</label>
+                        <textarea id="keterangan_oprec" name="keterangan_oprec" rows="3" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA] leading-relaxed">{{ old('keterangan_oprec', $pengaturan->keterangan_oprec ?? \App\Models\PengaturanPendaftaran::DEFAULT_KETERANGAN_OPREC) }}</textarea>
                     </div>
                 </div>
-                <p class="text-[11px] text-[#8E8E93] pt-1">Tanggal selesai harus sama dengan atau setelah tanggal mulai. Selama periode ini pendaftar masih bisa mengubah atau membatalkan pendaftarannya.</p>
-            </div>
 
-            <!-- Section 3: Teks Persyaratan -->
-            <div class="space-y-2">
-                <h3 class="text-xs sm:text-sm font-bold text-[#1F1F1F]">Teks persyaratan</h3>
-                <p class="text-xs text-[#707070]">Persyaratan ini ditampilkan kepada calon pendaftar.</p>
-                <textarea id="persyaratan" name="persyaratan" rows="6" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA] leading-relaxed">{{ old('persyaratan', $pengaturan->persyaratan ?? \App\Models\PengaturanPendaftaran::DEFAULT_PERSYARATAN) }}</textarea>
-                <p class="text-[11px] text-[#8E8E93]">Perubahan berlaku setelah disimpan.</p>
+                <!-- 2. Jadwal Sesi Wawancara -->
+                <div class="rounded-2xl border border-gray-100 bg-gray-50/60 p-4 space-y-2">
+                    <h4 class="text-xs font-bold text-[#1F1F1F]">2. Sesi Wawancara</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-1">
+                        <div>
+                            <label for="wawancara_mulai" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal mulai wawancara</label>
+                            <input type="date" id="wawancara_mulai" name="wawancara_mulai" value="{{ old('wawancara_mulai', $pengaturan->wawancara_mulai?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+                        </div>
+                        <div>
+                            <label for="wawancara_selesai" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal selesai wawancara</label>
+                            <input type="date" id="wawancara_selesai" name="wawancara_selesai" value="{{ old('wawancara_selesai', $pengaturan->wawancara_selesai?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <label for="keterangan_wawancara" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Keterangan</label>
+                        <textarea id="keterangan_wawancara" name="keterangan_wawancara" rows="3" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA] leading-relaxed">{{ old('keterangan_wawancara', $pengaturan->keterangan_wawancara ?? \App\Models\PengaturanPendaftaran::DEFAULT_KETERANGAN_WAWANCARA) }}</textarea>
+                    </div>
+                </div>
+
+                <!-- 3. Jadwal Pengumuman Kelulusan -->
+                <div class="rounded-2xl border border-gray-100 bg-gray-50/60 p-4 space-y-2">
+                    <h4 class="text-xs font-bold text-[#1F1F1F]">3. Pengumuman Kelulusan</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-1">
+                        <div>
+                            <label for="pengumuman_tanggal" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Tanggal pengumuman</label>
+                            <input type="date" id="pengumuman_tanggal" name="pengumuman_tanggal" value="{{ old('pengumuman_tanggal', $pengaturan->pengumuman_tanggal?->format('Y-m-d')) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA]">
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <label for="keterangan_pengumuman" class="block text-xs font-semibold text-[#1F1F1F] mb-1.5">Keterangan</label>
+                        <textarea id="keterangan_pengumuman" name="keterangan_pengumuman" rows="3" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA] leading-relaxed">{{ old('keterangan_pengumuman', $pengaturan->keterangan_pengumuman ?? \App\Models\PengaturanPendaftaran::DEFAULT_KETERANGAN_PENGUMUMAN) }}</textarea>
+                    </div>
+                </div>
             </div>
 
             <!-- Bottom Button -->

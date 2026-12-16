@@ -103,6 +103,7 @@ class BeritaAdminController extends Controller
             'isi' => ['required', 'string'],
             'tags' => ['nullable', 'string', 'max:300'],
             'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'penulis' => ['nullable', 'string', 'max:120'],
             'status' => ['required', Rule::in([Berita::STATUS_PUBLISHED, Berita::STATUS_DRAFT])],
             'published_at' => ['nullable', 'date'],
             'is_featured' => ['nullable', 'boolean'],

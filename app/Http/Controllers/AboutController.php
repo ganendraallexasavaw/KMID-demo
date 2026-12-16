@@ -40,4 +40,35 @@ class AboutController extends Controller
 
         return view('about', compact('periods', 'selectedPeriod', 'pembina', 'bph', 'kadiv'));
     }
+
+    public function joinKMID()
+    {
+        $divisis = \App\Models\Divisi::query()->active()->ordered()->get();
+        $persyaratans = \App\Models\Persyaratan::published()
+            ->orderBy('id')
+            ->get()
+            ->keyBy('division');
+        $activeGuidebook = \App\Models\Guidebook::where('is_active', true)
+            ->latest('id')
+            ->first();
+        $pengaturan = \App\Models\PengaturanPendaftaran::current();
+
+        return view('joinKMID', compact('divisis', 'persyaratans', 'activeGuidebook', 'pengaturan'));
+    }
+
+    public function downloadGuidebook()
+    {
+        $guidebook = \App\Models\Guidebook::where('is_active', true)
+            ->latest('id')
+            ->first();
+
+        if (! $guidebook || ! \Illuminate\Support\Facades\Storage::disk('public')->exists($guidebook->file_path)) {
+            abort(404, 'Guidebook belum tersedia.');
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->download(
+            $guidebook->file_path,
+            $guidebook->file_name ?: 'Guidebook-KMID.pdf'
+        );
+    }
 }

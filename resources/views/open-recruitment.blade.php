@@ -650,12 +650,19 @@
                                                 <span>Tidak bisa diubah</span>
                                             </span>
                                         @else
-                                        <button type="submit" id="btn-submit-pendaftaran" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#004ADA] hover:bg-[#003FBA] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-md shadow-blue-600/20 cursor-pointer">
-                                            <span>{{ $hasRegistered ? 'Simpan Perubahan' : 'Kirim Pendaftaran' }}</span>
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                                            </svg>
-                                        </button>
+                                        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                                            @if ($hasRegistered)
+                                                <a href="{{ route('open-recruitment', ['tab' => 'riwayat']) }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-[#1F1F1F] font-semibold text-sm rounded-xl transition-all duration-200">
+                                                    Batal
+                                                </a>
+                                            @endif
+                                            <button type="submit" id="btn-submit-pendaftaran" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#004ADA] hover:bg-[#003FBA] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-md shadow-blue-600/20 cursor-pointer">
+                                                <span>{{ $hasRegistered ? 'Simpan Perubahan' : 'Kirim Pendaftaran' }}</span>
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                                </svg>
+                                            </button>
+                                        </div>
                                         @endif
                                     </div>
                                 </div>
@@ -809,6 +816,11 @@
                         @else
                         <form action="{{ route('open-recruitment.jadwal') }}" method="POST">
                             @csrf
+                            @error('jam_wawancara')
+                                <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-medium text-red-700" role="alert">
+                                    {{ $message }}
+                                </div>
+                            @enderror
 
                             <!-- Divider line -->
                             <hr class="border-[#F3F4F6] my-7">

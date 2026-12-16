@@ -14,7 +14,24 @@ class PengaturanPendaftaran extends Model
 {
     public const DEFAULT_PERSYARATAN = "1. Mahasiswa aktif Universitas Gadjah Mada.\n2. Menggunakan email UGM yang aktif.\n3. Mengisi data pendaftaran dengan lengkap.\n4. Melampirkan CV dan motivasi singkat.\n5. Bersedia mengikuti tahapan seleksi KMID.";
 
-    protected $fillable = ['is_open', 'tanggal_mulai', 'tanggal_selesai', 'persyaratan'];
+    public const DEFAULT_KETERANGAN_OPREC = 'Pengisian formulir identitas diri, pengunggahan CV kreatif, serta dokumen portofolio karya awal melalui tautan resmi.';
+
+    public const DEFAULT_KETERANGAN_WAWANCARA = 'Diskusi mendalam bersama BPH seputar motivasi, komitmen waktu, serta peninjauan teknis hasil pengerjaan case study.';
+
+    public const DEFAULT_KETERANGAN_PENGUMUMAN = 'Pengumuman resmi status baru KMID 2025 dilanjutkan dengan First Gathering & Onboarding ekosistem kerja inovatif.';
+
+    protected $fillable = [
+        'is_open',
+        'tanggal_mulai',
+        'tanggal_selesai',
+        'keterangan_oprec',
+        'wawancara_mulai',
+        'wawancara_selesai',
+        'keterangan_wawancara',
+        'pengumuman_tanggal',
+        'keterangan_pengumuman',
+        'persyaratan',
+    ];
 
     protected function casts(): array
     {
@@ -22,6 +39,9 @@ class PengaturanPendaftaran extends Model
             'is_open' => 'boolean',
             'tanggal_mulai' => 'date',
             'tanggal_selesai' => 'date',
+            'wawancara_mulai' => 'date',
+            'wawancara_selesai' => 'date',
+            'pengumuman_tanggal' => 'date',
         ];
     }
 
@@ -70,5 +90,67 @@ class PengaturanPendaftaran extends Model
     public function tanggalSelesaiLabel(): ?string
     {
         return $this->tanggal_selesai?->locale('id')->translatedFormat('j F Y');
+    }
+
+    public function jadwalOprecLabel(): string
+    {
+        return $this->formatRentangTanggal($this->tanggal_mulai, $this->tanggal_selesai, 'Segera diumumkan');
+    }
+
+    public function jadwalWawancaraLabel(): string
+    {
+        return $this->formatRentangTanggal($this->wawancara_mulai, $this->wawancara_selesai, 'Segera diumumkan');
+    }
+
+    public function jadwalPengumumanLabel(): string
+    {
+        return $this->pengumuman_tanggal
+            ? $this->pengumuman_tanggal->locale('id')->translatedFormat('j F Y')
+            : 'Segera diumumkan';
+    }
+
+    public function keteranganOprec(): string
+    {
+        return $this->keterangan_oprec ?: self::DEFAULT_KETERANGAN_OPREC;
+    }
+
+    public function keteranganWawancara(): string
+    {
+        return $this->keterangan_wawancara ?: self::DEFAULT_KETERANGAN_WAWANCARA;
+    }
+
+    public function keteranganPengumuman(): string
+    {
+        return $this->keterangan_pengumuman ?: self::DEFAULT_KETERANGAN_PENGUMUMAN;
+    }
+
+    private function formatRentangTanggal(?CarbonInterface $mulai, ?CarbonInterface $selesai, string $fallback): string
+    {
+        if ($mulai && $selesai) {
+            $start = $mulai->copy()->locale('id');
+            $end = $selesai->copy()->locale('id');
+
+            if ($start->isSameDay($end)) {
+                return $start->translatedFormat('j F Y');
+            }
+            if ($start->isSameMonth($end) && $start->isSameYear($end)) {
+                return $start->format('j') . '–' . $end->translatedFormat('j F Y');
+            }
+            if ($start->isSameYear($end)) {
+                return $start->translatedFormat('j F') . ' – ' . $end->translatedFormat('j F Y');
+            }
+
+            return $start->translatedFormat('j F Y') . ' – ' . $end->translatedFormat('j F Y');
+        }
+
+        if ($mulai) {
+            return 'Mulai ' . $mulai->copy()->locale('id')->translatedFormat('j F Y');
+        }
+
+        if ($selesai) {
+            return 'Sampai ' . $selesai->copy()->locale('id')->translatedFormat('j F Y');
+        }
+
+        return $fallback;
     }
 }

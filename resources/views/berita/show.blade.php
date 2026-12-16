@@ -38,7 +38,6 @@
                     </div>
 
                     <h1 class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F1F1F] tracking-tight leading-[1.15]">{{ $berita->judul }}</h1>
-                    <p class="mt-5 text-base sm:text-lg text-[#474747] leading-relaxed">{{ $berita->ringkasan }}</p>
 
                     <div class="mt-6 flex items-center gap-x-4 gap-y-2 flex-wrap text-sm text-[#707070]">
                         <span class="inline-flex items-center gap-1.5">
@@ -51,7 +50,12 @@
                                 {{ $berita->lokasi }}
                             </span>
                         @endif
-                        <span>{{ $berita->readingMinutes() }} menit baca</span>
+                        @if ($berita->penulis)
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                Dibuat oleh {{ $berita->penulis }}
+                            </span>
+                        @endif
                     </div>
                 </div>
             </header>

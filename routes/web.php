@@ -36,6 +36,9 @@ Route::get('/impact', [PageController::class, 'impact'])->name('impact');
 
 Route::get('/information', [PageController::class, 'information'])->name('information');
 
+Route::get('/joinKMID', [AboutController::class, 'joinKMID'])->name('joinKMID');
+Route::get('/guidebook/download', [AboutController::class, 'downloadGuidebook'])->name('guidebook.download');
+
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
 Route::get('/berita/{berita}', [BeritaController::class, 'show'])->name('berita.show');
 
@@ -382,11 +385,18 @@ Route::post('/open-recruitment/jadwal-wawancara', function (Request $request) {
         return redirect()->route('login');
     }
 
-    $request->validate([
+    $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
         'jam_wawancara' => ['required', 'string'],
     ], [
         'jam_wawancara.required' => 'Silakan pilih salah satu sesi jam wawancara.',
     ]);
+
+    if ($validator->fails()) {
+        return redirect()
+            ->route('open-recruitment', ['tab' => 'wawancara'])
+            ->withErrors($validator)
+            ->withInput();
+    }
 
     $user = Auth::user();
     $pendaftar = Pendaftar::where('email', $user->email)

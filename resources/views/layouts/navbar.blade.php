@@ -75,9 +75,16 @@
                         </a>
                     @endif
                 @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center px-6 py-2.5 bg-[#FEA515] text-white font-semibold text-sm rounded-full transition-all duration-300 hover:bg-[#EE9401] hover:shadow-lg hover:shadow-orange-500/25 active:scale-95">
-                        Join KMID
-                    </a>
+                    <div class="flex items-center gap-2.5">
+                        @if(!request()->routeIs('joinKMID') && \App\Models\PengaturanPendaftaran::current()->isBerlangsung())
+                            <a href="{{ route('joinKMID') }}" class="inline-flex items-center justify-center px-6 py-2.5 bg-[#FEA515] text-white font-semibold text-sm rounded-full transition-all duration-300 hover:bg-[#EE9401] hover:shadow-lg hover:shadow-orange-500/25 active:scale-95">
+                                Join KMID
+                            </a>
+                        @endif
+                        <a href="{{ route('login') }}" class="inline-flex items-center justify-center px-6 py-2.5 bg-[#004ADA] text-white font-semibold text-sm rounded-full transition-all duration-300 hover:bg-[#003FBA] hover:shadow-lg hover:shadow-blue-500/25 active:scale-95">
+                            Login
+                        </a>
+                    </div>
                 @endauth
             </div>
 
@@ -137,9 +144,16 @@
                         </a>
                     @endif
                 @else
-                    <a href="{{ route('login') }}" class="block w-full text-center px-5 py-3 bg-[#FEA515] text-white font-semibold text-sm rounded-full shadow-md">
-                        Join KMID
-                    </a>
+                    <div class="flex flex-col gap-2">
+                        @if(!request()->routeIs('joinKMID') && \App\Models\PengaturanPendaftaran::current()->isBerlangsung())
+                            <a href="{{ route('login') }}" class="block w-full text-center px-5 py-3 bg-[#FEA515] text-white font-semibold text-sm rounded-full shadow-md">
+                                Join KMID
+                            </a>
+                        @endif
+                        <a href="{{ route('login') }}" class="block w-full text-center px-5 py-3 bg-[#004ADA] text-white font-semibold text-sm rounded-full shadow-md">
+                            Login
+                        </a>
+                    </div>
                 @endauth
             </div>
         </div>

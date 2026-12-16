@@ -85,25 +85,8 @@
                         <label for="input_pewawancara" class="block text-xs font-semibold text-[#1F1F1F]">
                             Nama pewawancara <span class="text-red-500">*</span>
                         </label>
-                        <button type="button" onclick="openQuickAddPewawancaraModal()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#004ADA] hover:text-[#003bb0] hover:underline cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                            <span>Tambah Pewawancara</span>
-                        </button>
                     </div>
-                    <input type="text" id="input_pewawancara" name="pewawancara" value="{{ old('pewawancara', ($pewawancaras->first()?->name ?? 'Dwi Putri Lestari')) }}" placeholder="Contoh: Dwi Putri Lestari & Rizky Aditya" required class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA] transition-all">
-                    <div id="pewawancara-chips-container" class="flex flex-wrap items-center gap-1.5 mt-2 {{ ($pewawancaras ?? collect())->isEmpty() ? 'hidden' : '' }}">
-                        <span class="text-[11px] text-[#8E8E93] mr-0.5">Pilih:</span>
-                        @foreach(($pewawancaras ?? collect()) as $pw)
-                            <button type="button"
-                                    data-pewawancara="{{ $pw->name }}"
-                                    class="btn-select-pewawancara px-2.5 py-1 rounded-lg text-[11px] font-medium border border-gray-200 bg-gray-50 text-[#505050] hover:border-[#004ADA] hover:text-[#004ADA] transition-colors cursor-pointer">
-                                {{ $pw->name }}@if($pw->division) <span class="text-[10px] opacity-75">({{ $pw->division }})</span>@endif
-                            </button>
-                        @endforeach
-                    </div>
-                    <p class="text-[11px] text-[#8E8E93] mt-1">Klik nama pewawancara (bisa lebih dari satu), tambah baru, atau ketik langsung.</p>
+                    <input type="text" id="input_pewawancara" name="pewawancara" value="{{ old('pewawancara') }}" placeholder="Contoh: Dwi Putri Lestari & Rizky Aditya" required class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm text-[#1F1F1F] focus:outline-none focus:border-[#004ADA] focus:ring-1 focus:ring-[#004ADA] transition-all">
                 </div>
 
                 <!-- Col 1: Jam Mulai -->

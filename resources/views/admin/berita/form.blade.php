@@ -98,6 +98,10 @@
                     </select>
                 </div>
                 <div>
+                    <label for="penulis" class="{{ $labelCls }}">Dibuat oleh</label>
+                    <input type="text" id="penulis" name="penulis" value="{{ old('penulis', $berita->penulis ?: auth()->user()?->name) }}" maxlength="120" placeholder="Nama penulis / tim" class="{{ $input }}">
+                </div>
+                <div>
                     <label for="published_at" class="{{ $labelCls }}">Tanggal tayang</label>
                     <input type="datetime-local" id="published_at" name="published_at" value="{{ old('published_at', $berita->published_at?->format('Y-m-d\TH:i')) }}" class="{{ $input }}">
                     <p class="{{ $hint }}">Tanggal di masa depan = tayang otomatis pada waktunya.</p>

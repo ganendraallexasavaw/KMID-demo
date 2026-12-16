@@ -39,6 +39,7 @@ class Berita extends Model
         'kategori',
         'label',
         'lokasi',
+        'penulis',
         'ringkasan',
         'isi',
         'cover',
@@ -113,7 +114,7 @@ class Berita extends Model
     public function getCoverUrlAttribute(): string
     {
         if (! $this->cover) {
-            return asset('images/desainKMID/Hi-fi-design/activity_img_0.png');
+            return asset('images/logo-kmid-default.png');
         }
 
         if (Str::startsWith($this->cover, ['http://', 'https://'])) {
