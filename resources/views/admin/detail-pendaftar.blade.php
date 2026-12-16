@@ -303,10 +303,10 @@
                 </div>
 
                 <!-- Timeline List -->
-                <div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gray-200">
+                <div class="relative pl-10 space-y-6 before:content-[''] before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gray-200">
                     <!-- Step 3: Lolos Wawancara (Latest) -->
                     <div class="relative flex items-start gap-4">
-                        <div class="absolute -left-6 w-7 h-7 rounded-full bg-[#EBF2FE] border-2 border-white text-[#004ADA] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                        <div class="absolute -left-10 w-7 h-7 rounded-full bg-[#EBF2FE] border-2 border-white text-[#004ADA] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                             3
                         </div>
                         <div>
@@ -318,7 +318,7 @@
 
                     <!-- Step 2: Lolos Berkas -->
                     <div class="relative flex items-start gap-4">
-                        <div class="absolute -left-6 w-7 h-7 rounded-full bg-gray-100 border-2 border-white text-[#707070] flex items-center justify-center font-bold text-xs shrink-0">
+                        <div class="absolute -left-10 w-7 h-7 rounded-full bg-gray-100 border-2 border-white text-[#707070] flex items-center justify-center font-bold text-xs shrink-0">
                             2
                         </div>
                         <div>
@@ -330,7 +330,7 @@
 
                     <!-- Step 1: Mendaftar -->
                     <div class="relative flex items-start gap-4">
-                        <div class="absolute -left-6 w-7 h-7 rounded-full bg-gray-100 border-2 border-white text-[#707070] flex items-center justify-center font-bold text-xs shrink-0">
+                        <div class="absolute -left-10 w-7 h-7 rounded-full bg-gray-100 border-2 border-white text-[#707070] flex items-center justify-center font-bold text-xs shrink-0">
                             1
                         </div>
                         <div>
